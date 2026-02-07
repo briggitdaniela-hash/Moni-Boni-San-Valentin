@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moni Boni ❤️ San Valentín</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f7b6c8;
+    background-image:radial-gradient(#fff 15%, transparent 16%),radial-gradient(#fff 15%, transparent 16%);
+    background-size:80px 80px;
+    background-position:0 0,40px 40px;
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+
+.frame{
+    background:white;
+    border-radius:35px;
+    padding:40px 30px;
+    width:420px;
+    text-align:center;
+    position:relative;
+    box-shadow:0 25px 50px rgba(0,0,0,.2);
+}
+
+.frame:before{
+    content:"";
+    position:absolute;
+    inset:-15px;
+    border-radius:45px;
+    border:8px solid #f3b6c8;
+}
+
+.cr7-img{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    border:6px solid #f3b6c8;
+    object-fit:cover;
+}
+
+h1{
+    margin:25px 0 35px;
+    color:#d63384;
+    font-size:1.9rem;
+    font-weight:700;
+}
+
+.buttons{
+    position:relative;
+    height:220px;
+}
+
+.heart-btn{
+    width:110px;
+    height:100px;
+    border:none;
+    background:none;
+    position:absolute;
+    cursor:pointer;
+}
+
+.heart{
+    width:100%;
+    height:100%;
+    background:#ff4d6d;
+    transform:rotate(-45deg);
+    position:absolute;
+    border-radius:15px;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#ff4d6d;
+    border-radius:50%;
+}
+
+.heart::before{top:-50%;left:0}
+.heart::after{left:50%;top:0}
+
+.text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:white;
+    font-weight:800;
+    font-size:1.4rem;
+    z-index:2;
+}
+
+#si .heart{background:#2ecc71}
+#no{right:0}
+
+#celebracion{
+    display:none;
+    text-align:center;
+}
+
+.siuu{
+    font-size:4.5rem;
+    color:white;
+    text-shadow:5px 5px #e2011a;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="frame" id="card">
+    <img class="cr7-img" src="https://media.giphy.com/media/hryis7AOdJgBXqSsmT/giphy.gif">
+    <h1>¿Quieres ser mi San Valentín?</h1>
+
+    <div class="buttons">
+        <button class="heart-btn" id="si">
+            <div class="heart"></div>
+            <div class="text">SÍ</div>
+        </button>
+
+        <button class="heart-btn" id="no">
+            <div class="heart"></div>
+            <div class="text">NO</div>
+        </button>
+    </div>
+</div>
+
+<div id="celebracion">
+    <div class="siuu">¡¡SIUUUUU!!</div>
+    <img src="https://media.giphy.com/media/r1IMdmkhNDHxe/giphy.gif" width="320">
+    <h2 style="color:white;">GOLAZO AL CORAZÓN ❤️</h2>
+</div>
+
+<script>
+const btnNo=document.getElementById("no");
+const btnSi=document.getElementById("si");
+const card=document.getElementById("card");
+const cele=document.getElementById("celebracion");
+const audio=new Audio("https://www.myinstants.com/media/sounds/cristiano-ronaldo-siuuuu.mp3");
+let scale=1;
+
+function escapar(){
+    btnNo.style.left=Math.random()*(window.innerWidth-150)+"px";
+    btnNo.style.top=Math.random()*(window.innerHeight-150)+"px";
+    scale+=0.3;
+    btnSi.style.transform="scale("+scale+")";
+}
+
+btnNo.addEventListener("mouseover",escapar);
+btnNo.addEventListener("click",escapar);
+
+btnSi.addEventListener("click",()=>{
+    card.style.display="none";
+    cele.style.display="block";
+    document.body.style.background="#e2011a";
+    audio.play();
+});
+</script>
+
+</body>
+</html>
